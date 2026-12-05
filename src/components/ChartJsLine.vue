@@ -1,5 +1,5 @@
 <template>
-  <h1>Mom, my business is fine</h1>
+  <h1>{{ heading }}</h1>
   <div>
     <h2 style="text-align: center; margin-bottom: 24px">
       MRR (Monthly Recurring Revenue):
@@ -63,6 +63,12 @@ Chart.register(
   CategoryScale,
   Filler
 );
+const DEFAULT_HEADING = "Mom, my business is fine";
+const headingParam = new URLSearchParams(window.location.search)
+  .get("title")
+  ?.trim();
+const heading = headingParam || DEFAULT_HEADING;
+
 const canvasRef = ref(null);
 const chartInstance = ref(null);
 const months = 12;
